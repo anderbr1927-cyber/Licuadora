@@ -1,0 +1,88 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('../img/fondo-cocina.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: background-position 0.1s ease;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.blender {
+  width: 300px;
+  height: 500px;
+  background-image: url("../img/licuadora.png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: transform 0.1s ease;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+}
+
+.blender::before {
+  content: "";
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 180px;
+  background: linear-gradient(45deg, rgba(255,255,255,0.2), transparent 70%);
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+.blender.active {
+  animation: vibrar 0.1s infinite;
+  filter: brightness(1.15) drop-shadow(0 12px 25px rgba(0,0,0,0.5));
+}
+
+@keyframes vibrar {
+  0% { transform: translate(1px,1px) rotate(0deg); }
+  25% { transform: translate(-1px,0px) rotate(1deg); }
+  50% { transform: translate(1px,-1px) rotate(-1deg); }
+  75% { transform: translate(-1px,1px) rotate(1deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+.blender-button {
+  position: absolute;
+  bottom: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: transparent;
+}
+
+.blender.active .blender-button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, #ffeb3b 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0.9;
+  filter: blur(4px);
+}
+
+
+
+@keyframes moverFondo {
+  0%, 100% { background-position: center; }
+  50% { background-position: calc(50% + 1px) calc(50% + 1px); }
+}
